@@ -3,7 +3,7 @@
     <PropertyGroup>
         <RootNamespace>Gagarin</RootNamespace>
         <AssemblyName>Gagarin</AssemblyName>
-        <TargetFramework>net481</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <LangVersion>latest</LangVersion>
         <PlatformTarget>x64</PlatformTarget>
         <OutputPath>..\..\1.6\Plugins\Stable\</OutputPath>
@@ -17,7 +17,7 @@
         <Configurations>Release;Debug</Configurations>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-        <OutputPath>..\..\1.6\Plugins\Stable\</OutputPath>
+        <OutputPath>..\..\1.7\Plugins\Stable\</OutputPath>
         <DefineConstants>TRACE;NDEBUG</DefineConstants>
         <WarningLevel>4</WarningLevel>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -26,29 +26,27 @@
     </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
         <DebugType>full</DebugType>
-        <OutputPath>..\..\1.6\Plugins\Stable\</OutputPath>
-        <DefineConstants>TRACE;NET481;;</DefineConstants>
+        <OutputPath>..\..\1.7\Plugins\Stable\</OutputPath>
+        <DefineConstants>TRACE</DefineConstants>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <NoStdLib>true</NoStdLib>
         <DebugType>pdbonly</DebugType>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4633" GeneratePathProperty="true"/>
-        <PackageReference Include="Lib.Harmony" Version="2.4.2" ExcludeAssets="runtime"/>
-        <PackageReference Include="TaskPubliciser" Version="1.0.3"/>
-        <PackageReference Include="Microsoft.NETCore.Platforms" Version="7.0.4"/>
-        <PackageReference Include="XMLDiffPatch" Version="1.0.8.28" ExcludeAssets="runtime"/>
-        <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3">
-            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-            <PrivateAssets>all</PrivateAssets>
+        <PackageReference Include="Krafs.Publicizer" Version="2.3.2">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
+        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5028" />
+        <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.10" ExcludeAssets="runtime" />
+        <PackageReference Include="LovettSoftware.XmlDiff" Version="1.1.0" />
+        <PackageReference Include="Microsoft.NETCore.Platforms" Version="7.0.4"/>
     </ItemGroup>
     <ItemGroup>
         <Folder Include="Core\"/>
         <Folder Include="Core\Profiling\"/>
         <Folder Include="Core\Others\"/>
         <Folder Include="Core\Info\"/>
-        <Folder Include="Core\Patches\"/>
         <Folder Include="Core\Troubleshooting\"/>
         <Folder Include="Core\Data\"/>
         <Folder Include="Core\GUI\"/>
@@ -94,30 +92,6 @@
         <Compile Remove="Core\Deprecated\Optimizations\LoadedModManager_Patch.cs"/>
         <Compile Remove="Core\Deprecated\DefXmlHelper.cs"/>
     </ItemGroup>
-    <Target Name="UpdateReferences" AfterTargets="ResolveLockFileReferences">
-        <Message Importance="High" Text="1. Update References at ($(PkgKrafs_Rimworld_Ref))"/>
-        <PropertyGroup>
-            <PubliciseOutputPath>$(PkgKrafs_Rimworld_Ref)\ref\net472\</PubliciseOutputPath>
-            <AssemblyCSharp_Publicised>$(PubliciseOutputPath)Assembly-CSharp_publicised.dll</AssemblyCSharp_Publicised>
-            <Unity_CoreModule_Publicised>$(PubliciseOutputPath)UnityEngine.CoreModule_publicised.dll</Unity_CoreModule_Publicised>
-        </PropertyGroup>
-        <ItemGroup>
-            <Reference Remove="$(PkgKrafs_Rimworld_Ref)\ref\net472\Assembly-CSharp.dll"/>
-            <Reference Remove="$(PkgKrafs_Rimworld_Ref)\ref\net472\UnityEngine.CoreModule.dll"/>
-            <Reference Include="$(AssemblyCSharp_Publicised)">
-                <SpecificVersion>false</SpecificVersion>
-                <HintPath>$(AssemblyCSharp_Publicised)</HintPath>
-                <Implicit>true</Implicit>
-                <Private>false</Private>
-            </Reference>
-            <Reference Include="$(Unity_CoreModule_Publicised)">
-                <SpecificVersion>false</SpecificVersion>
-                <HintPath>$(Unity_CoreModule_Publicised)</HintPath>
-                <Implicit>true</Implicit>
-                <Private>false</Private>
-            </Reference>
-        </ItemGroup>
-    </Target>
     <ProjectExtensions>
         <MonoDevelop>
             <Properties>
@@ -127,4 +101,7 @@
             </Properties>
         </MonoDevelop>
     </ProjectExtensions>
+	<ItemGroup>
+		<Publicize Include="Assembly-CSharp" />
+	</ItemGroup>
 </Project>

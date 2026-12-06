@@ -51,10 +51,10 @@ namespace Gagarin
                     Log.Warning("GAGARIN: Mod list changed! Deleting cache");
                 }
             }
-            if (!Context.IsUsingCache && GagarinPrefs.Enabled)
-            {
-                Log.Warning("GAGARIN: <color=green>Cache not found or got purged!</color>");
-            }
+            // if (!Context.IsUsingCache && GagarinPrefs.Enabled)
+            // {
+            //     Log.Warning("GAGARIN: <color=green>Cache not found or got purged!</color>");
+            // }
             Logger.Message("GAGARIN: <color=green>Loading cache settings!</color>");
             RunningModsSetUtility.Dump(Context.RunningMods, GagarinEnvironmentInfo.ModListFilePath);
 

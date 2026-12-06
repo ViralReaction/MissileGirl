@@ -22,12 +22,15 @@ namespace MissileGirl.Tabs
         private Vector2 scrollPosition = Vector2.zero;
         private Rect tabBarRect;
 
+        private readonly string modVersion;
         private readonly List<TabRecord> tabsRecord;
         private readonly bool useSidebar = true;
 
         public TabHolder(List<ITabContent> tabs, bool useSidebar = false)
         {
             this.useSidebar = useSidebar;
+            string version = ModLister.GetModWithIdentifier(Finder.ModContentPack.PackageId)?.ModVersion?.ToString();
+            modVersion = string.IsNullOrWhiteSpace(version) ? RocketAssembliesInfo.Version : version;
             this.tabs = tabs;
             if (tabs.Any(i => i.Selected))
             {
@@ -93,7 +96,7 @@ namespace MissileGirl.Tabs
                         //rect.y += 2;
                         GUIFont.CurFontStyle.fontStyle = FontStyle.Normal;
                         GUIFont.Font = GUIFontSize.Tiny;
-                        Widgets.Label(rect.TopPartPixels(25), $"Version <color=grey>{RocketAssembliesInfo.Version}</color>");
+                        Widgets.Label(rect.TopPartPixels(25), $"Version <color=grey>{modVersion}</color>");
                         // Do the window content
                         contentRect.yMin += headerHeight + 5;
                         Widgets.DrawBoxSolid(contentRect.TopPartPixels(1), Color.grey);

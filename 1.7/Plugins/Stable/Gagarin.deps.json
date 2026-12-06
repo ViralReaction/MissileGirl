@@ -1,0 +1,45 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Gagarin/1.0.0": {
+        "dependencies": {
+          "LovettSoftware.XmlDiff": "1.1.0"
+        },
+        "runtime": {
+          "Gagarin.dll": {}
+        }
+      },
+      "LovettSoftware.XmlDiff/1.1.0": {
+        "runtime": {
+          "lib/net7.0/XmlDiffPatch.View.dll": {
+            "assemblyVersion": "1.1.0.0",
+            "fileVersion": "1.1.0.0"
+          },
+          "lib/net7.0/XmlDiffPatch.dll": {
+            "assemblyVersion": "1.1.0.0",
+            "fileVersion": "1.1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Gagarin/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LovettSoftware.XmlDiff/1.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5mrNvjKw0/q1lr9RHR36wdglI7PvapGn4+k+5JvLVIyevvHel2q9rkANSHZivnbdo5i4qLE1TwQeGte/RB7NEA==",
+      "path": "lovettsoftware.xmldiff/1.1.0",
+      "hashPath": "lovettsoftware.xmldiff.1.1.0.nupkg.sha512"
+    }
+  }
+}

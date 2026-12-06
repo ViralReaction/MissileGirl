@@ -1,4 +1,4 @@
-﻿// // Copyright (c) 2026 ViralReaction
+// // Copyright (c) 2026 ViralReaction
 // //
 // // This program and the accompanying materials are made available under the
 // // terms of the Eclipse Public License 2.0 which is available at
@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using RimWorld;
 namespace MissileGirl
 {
     public static class RocketAssembliesInfo
@@ -49,11 +50,18 @@ namespace MissileGirl
             }
         }
 
+        internal static bool IsDisabledPlugin(string assemblyName)
+        {
+            return VersionControl.CurrentMajor == 1 && VersionControl.CurrentMinor == 7
+                   && string.Equals(assemblyName, "Gagarin", StringComparison.OrdinalIgnoreCase);
+        }
+
         public static IEnumerable<Assembly> MissileGirlAssembliesInAppDomain
         {
             get => AppDomain.CurrentDomain
                     .GetAssemblies()
                     .Where(a => a.FullName is string name && name != null && (name.StartsWith("Proton") || name.StartsWith("Cosmodrome") || name.StartsWith("Gagarin") || name.StartsWith("Soyuz")))
+                    .Where(a => !IsDisabledPlugin(a.GetName().Name))
                     .Distinct();
         }
     }

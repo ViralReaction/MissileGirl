@@ -11,7 +11,7 @@ using HarmonyLib;
 using Verse;
 namespace MissileGirl.Optimizations
 {
-    [RocketPatch(typeof(PlayLog), nameof(PlayLog.ReduceToCapacity))]
+    [RocketPatch(typeof(PlayLog), "ReduceToCapacity")]
     public class PlayLog_ReduceToCapacity_Patch
     {
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)

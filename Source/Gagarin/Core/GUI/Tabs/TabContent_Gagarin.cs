@@ -38,9 +38,14 @@ namespace Gagarin
         {
             collapsible.Begin(rect, KeyedResources.MissileGirl_Settings);
             collapsible.Label(KeyedResources.MissileGirl_EnableGagarin_Tip);
-            if (collapsible.CheckboxLabeled(KeyedResources.MissileGirl_EnableGagarin, ref GagarinPrefs.Enabled) && !GagarinPrefs.Enabled)
+            if (collapsible.CheckboxLabeled(KeyedResources.MissileGirl_EnableGagarin, ref GagarinPrefs.Enabled))
             {
-                ClearCache();
+                if (!GagarinPrefs.Enabled)
+                {
+                    ClearCache();
+                }
+
+                GagarinSettings.WriteSettings();
             }
             if (GagarinPrefs.Enabled)
             {

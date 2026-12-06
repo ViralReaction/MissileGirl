@@ -10,7 +10,7 @@ using RimWorld;
 using Verse;
 namespace MissileGirl.Optimizations
 {
-    [RocketPatch(typeof(ListerBuildingsRepairable), nameof(ListerBuildingsRepairable.UpdateBuilding))]
+    [RocketPatch(typeof(ListerBuildingsRepairable), "UpdateBuilding")]
     internal class ListerBuildingsRepairable_Patch
     {
         public static bool Prepare()

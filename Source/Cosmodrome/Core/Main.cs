@@ -133,7 +133,7 @@ namespace MissileGirl
             // start patching
             RocketPatcher.PatchAll();
             Finder.Rocket.PatchAll();
-            Finder.Harmony.PatchAll();
+            Finder.Harmony.PatchAll(System.Reflection.Assembly.GetExecutingAssembly());
             // --------------
             // rewrite the updated settings
             RocketMod.Instance.WriteSettings();

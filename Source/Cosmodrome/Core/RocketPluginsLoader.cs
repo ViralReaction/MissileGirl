@@ -45,6 +45,10 @@ namespace MissileGirl
             {
                 string fileName = Path.GetFileName(filePath);
                 string assemblyName = Path.GetFileNameWithoutExtension(filePath);
+                if (RocketAssembliesInfo.IsDisabledPlugin(assemblyName))
+                {
+                    continue;
+                }
                 //if (!ApprovedAssemblies.Contains(fileName) && !RocketAssembliesInfo.ApprovedDependencies.Contains(fileName))
                 //{
                 //    continue;

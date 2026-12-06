@@ -3,7 +3,7 @@
     <PropertyGroup>
         <RootNamespace>MissileGirl</RootNamespace>
         <AssemblyName>Cosmodrome</AssemblyName>
-        <TargetFramework>net481</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <LangVersion>latest</LangVersion>
         <PlatformTarget>x64</PlatformTarget>
         <OutputPath>..\..\1.6\Assemblies</OutputPath>
@@ -17,28 +17,27 @@
         <Configurations>Release;Debug</Configurations>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-        <OutputPath>..\..\1.6\Assemblies\</OutputPath>
+        <OutputPath>..\..\1.7\Assemblies\</OutputPath>
         <DefineConstants>TRACE;NDEBUG</DefineConstants>
         <WarningLevel>4</WarningLevel>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <DebugType>none</DebugType>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-        <OutputPath>..\..\1.6\Assemblies\</OutputPath>
-        <DefineConstants>TRACE;NET481;;</DefineConstants>
+        <OutputPath>..\..\1.7\Assemblies\</OutputPath>
+        <DefineConstants>TRACE</DefineConstants>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <DebugType>pdbonly</DebugType>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4633" GeneratePathProperty="true"/>
-        <PackageReference Include="Mono.TextTransform" Version="1.0.0" GeneratePathProperty="true" ExcludeAssets="runtime"/>
-        <PackageReference Include="Lib.Harmony" Version="2.4.2" ExcludeAssets="runtime"/>
-        <PackageReference Include="TaskPubliciser" Version="1.0.3"/>
-        <PackageReference Include="Microsoft.NETCore.Platforms" Version="7.0.4"/>
-        <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3">
-            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-            <PrivateAssets>all</PrivateAssets>
+        <PackageReference Include="Krafs.Publicizer" Version="2.3.2">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
+        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5028" />
+        <PackageReference Include="Mono.TextTransform" Version="1.0.0" GeneratePathProperty="true" ExcludeAssets="runtime"/>
+        <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.10" ExcludeAssets="runtime" />
+        <PackageReference Include="Microsoft.NETCore.Platforms" Version="7.0.4"/>
     </ItemGroup>
     <ItemGroup>
         <Folder Include="Properties\"/>
@@ -166,45 +165,6 @@
     <PropertyGroup>
         <TransformOnBuild>false</TransformOnBuild>
     </PropertyGroup>
-    <Target Name="Publicise" BeforeTargets="UpdateReferences">
-        <!-- Set our variables -->
-        <PropertyGroup>
-            <AssemblyCSharp>$(PkgKrafs_Rimworld_Ref)\ref\net472\Assembly-CSharp.dll</AssemblyCSharp>
-            <Unity_CoreModule>$(PkgKrafs_Rimworld_Ref)\ref\net472\UnityEngine.CoreModule.dll</Unity_CoreModule>
-            <PubliciseOutputPath>$(PkgKrafs_Rimworld_Ref)\ref\net472\</PubliciseOutputPath>
-            <AssemblyCSharp_Publicised>$(PubliciseOutputPath)Assembly-CSharp_publicised.dll</AssemblyCSharp_Publicised>
-            <Unity_CoreModule_Publicised>$(PubliciseOutputPath)UnityEngine.CoreModule_publicised.dll</Unity_CoreModule_Publicised>
-        </PropertyGroup>
-        <!-- Publicise the dlls (if required) -->
-        <Message Importance="High" Text="2. Publicising Rimworld Assembly ..."/>
-        <Message Importance="High" Text="2.1 AssemblyCSharp Path ($(AssemblyCSharp))"/>
-        <Publicise TargetAssemblyPath="$(AssemblyCSharp)" OutputPath="$(PubliciseOutputPath)" Condition="Exists('$(AssemblyCSharp)')"/>
-        <Publicise TargetAssemblyPath="$(Unity_CoreModule)" OutputPath="$(PubliciseOutputPath)" Condition="Exists('$(Unity_CoreModule)')"/>
-        <!-- Add references to the new publicised dlls -->
-        <Message Importance="High" Text="Replacing reference to un-publicised assemblies with publicised equivalents ..."/>
-        <ItemGroup>
-            <Reference Include="$(AssemblyCSharp_Publicised)">
-                <SpecificVersion>false</SpecificVersion>
-                <HintPath>$(AssemblyCSharp_Publicised)</HintPath>
-                <Implicit>true</Implicit>
-                <Private>false</Private>
-            </Reference>
-            <Reference Include="$(Unity_CoreModule_Publicised)">
-                <SpecificVersion>false</SpecificVersion>
-                <HintPath>$(Unity_CoreModule_Publicised)</HintPath>
-                <Implicit>true</Implicit>
-                <Private>false</Private>
-            </Reference>
-        </ItemGroup>
-    </Target>
-    <Target Name="UpdateReferences" AfterTargets="ResolveLockFileReferences">
-        <Message Importance="High" Text="3. Remove References at ($(PkgKrafs_Rimworld_Ref))"/>
-        <ItemGroup>
-            <!--Just for now-->
-            <Reference Remove="$(PkgKrafs_Rimworld_Ref)\ref\net472\Assembly-CSharp.dll"/>
-            <Reference Remove="$(PkgKrafs_Rimworld_Ref)\ref\net472\UnityEngine.CoreModule.dll"/>
-        </ItemGroup>
-    </Target>
     <ProjectExtensions>
         <MonoDevelop>
             <Properties>
@@ -214,4 +174,7 @@
             </Properties>
         </MonoDevelop>
     </ProjectExtensions>
+	<ItemGroup>
+		<Publicize Include="Assembly-CSharp" />
+	</ItemGroup>
 </Project>

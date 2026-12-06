@@ -12,7 +12,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Xml;
-using Microsoft.Build.Utilities;
 using Verse;
 
 namespace Gagarin
